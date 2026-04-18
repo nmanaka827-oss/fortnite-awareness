@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fortnite – 特別V-BUCKSキャンペーン</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:   #00c8ff;
+      --purple: #7b2fff;
+      --gold:   #f5c518;
+      --dark:   #0d0d1a;
+      --card:   #13132a;
+      --border: #1e1e40;
+    }
+
+    body {
+      font-family: 'BurbankBigCondensed', 'Arial Black', 'Arial', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      height: 60px;
+      gap: 28px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .fn-logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #00c8ff, #7b2fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav ul a {
+      color: #bbb;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul a:hover { color: #fff; }
+
+    .nav-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vbucks-bal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    .vbucks-bal .vb-icon { color: var(--blue); font-size: 1rem; }
+
+    .btn-login {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 60px 24px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(13,13,26,0.95) 100%),
+        linear-gradient(135deg, #050520 0%, #0d0d3a 50%, #150525 100%);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% -10%, rgba(0,200,255,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 80% 110%, rgba(123,47,255,0.2) 0%, transparent 60%);
+    }
+
+    /* フォートナイトのキャラクター風シルエット */
+    .hero-char {
+      position: absolute;
+      right: 5%;
+      bottom: 0;
+      height: 90%;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+
+    .season-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,200,255,0.12);
+      border: 1px solid rgba(0,200,255,0.4);
+      border-radius: 4px;
+      padding: 5px 14px;
+      font-size: 0.75rem;
+      color: var(--blue);
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+      text-shadow: 0 0 60px rgba(0,200,255,0.3);
+    }
+
+    .hero h1 .v { color: var(--blue); }
+    .hero h1 .bucks {
+      background: linear-gradient(90deg, var(--gold), #ff9500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero .sub {
+      font-size: 1rem;
+      color: #aaa;
+      margin-bottom: 32px;
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+    }
+
+    .hero-cards {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .vb-card {
+      background: linear-gradient(135deg, var(--card), #1a1a35);
+      border: 1px solid rgba(0,200,255,0.25);
+      border-radius: 12px;
+      padding: 20px 28px;
+      text-align: center;
+      min-width: 160px;
+      box-shadow: 0 0 30px rgba(0,200,255,0.08);
+    }
+
+    .vb-card .icon { font-size: 2.4rem; margin-bottom: 6px; }
+    .vb-card .amount {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .vb-card .label {
+      font-size: 0.78rem;
+      color: #777;
+      margin-top: 3px;
+      font-family: Arial, sans-serif;
+    }
+
+    .vb-info {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-align: left;
+      font-family: Arial, sans-serif;
+    }
+
+    .vb-info strong { color: #fff; font-size: 0.95rem; display: block; margin-bottom: 4px; }
+    .vb-info span { font-size: 0.82rem; color: #888; }
+    .vb-info .verified { color: #00e090; font-size: 0.8rem; margin-top: 8px; display: block; }
+
+    /* ── TIMER ── */
+    .timer-bar {
+      background: #0a0a18;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .timer-bar .tl { font-size: 0.82rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+
+    .timer { display: flex; align-items: center; gap: 6px; }
+
+    .tb {
+      background: linear-gradient(135deg, var(--purple), #4a00cc);
+      border-radius: 6px;
+      padding: 7px 12px;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .tb .n { font-size: 1.4rem; font-weight: 900; }
+    .tb .l { font-size: 0.58rem; color: rgba(255,255,255,0.6); font-family: Arial, sans-serif; }
+
+    .t-sep { font-size: 1.5rem; color: var(--purple); font-weight: 900; }
+
+    .slots {
+      background: rgba(123,47,255,0.15);
+      border: 1px solid var(--purple);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      color: #b088ff;
+    }
+
+    /* ── SKINS SHOWCASE ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 44px 24px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sec-head .tag {
+      background: var(--purple);
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .sec-head .all { margin-left: auto; font-size: 0.85rem; color: var(--blue); cursor: pointer; }
+
+    .skins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .skin-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+    }
+
+    .skin-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,200,255,0.4);
+    }
+
+    .skin-thumb {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #1a1a35, #0d0d20);
+    }
+
+    .skin-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #1a1a35, #0d0d20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .skin-info {
+      padding: 10px 12px;
+    }
+
+    .skin-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .skin-rarity {
+      font-size: 0.72rem;
+      color: #888;
+      margin-top: 2px;
+      font-family: Arial, sans-serif;
+    }
+
+    .skin-price {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .promo-ribbon {
+      position: absolute;
+      top: 10px;
+      right: -1px;
+      background: linear-gradient(90deg, var(--purple), #4a00cc);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 4px 0 0 4px;
+    }
+
+    /* ── STEPS ── */
+    .steps-section {
+      background: #0a0a18;
+      border-top: 1px solid var(--border);
+    }
+
+    .steps-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 44px 24px;
+      text-align: center;
+    }
+
+    .steps-inner h2 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .steps-inner .desc {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+      font-family: Arial, sans-serif;
+    }
+
+    .steps-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 18px;
+      flex: 1;
+      min-width: 170px;
+      max-width: 210px;
+      text-align: center;
+    }
+
+    .step-card .sn {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      margin: 0 auto 12px;
+    }
+
+    .step-card h3 { font-size: 0.88rem; font-weight: 800; margin-bottom: 6px; text-transform: uppercase; }
+    .step-card p  { font-size: 0.78rem; color: #888; line-height: 1.55; font-family: Arial, sans-serif; }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 52px 24px 64px;
+    }
+
+    .cta-section p {
+      color: #888;
+      font-size: 0.88rem;
+      margin-bottom: 22px;
+      font-family: Arial, sans-serif;
+    }
+
+    .claim-btn {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 900;
+      border: none;
+      border-radius: 8px;
+      padding: 20px 60px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 6px 30px rgba(0,200,255,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .claim-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,200,255,0.45);
+    }
+
+    .trust-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #555;
+      font-family: Arial, sans-serif;
+    }
+
+    .trust-item .dot { color: #00e090; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #07070f;
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #444;
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .footer-logo {
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    /* ── WARNING MODAL ── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .overlay.active { display: flex; }
+
+    .warn-box {
+      background: #fff;
+      color: #1a1a1a;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.8);
+      animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.75); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .warn-head {
+      background: linear-gradient(90deg, #c0392b, #e74c3c);
+      color: white;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .warn-head .wi { font-size: 2.6rem; line-height: 1; flex-shrink: 0; }
+    .warn-head h2  { font-size: 1.2rem; font-weight: 900; }
+    .warn-head .ws { font-size: 0.78rem; opacity: 0.85; margin-top: 3px; font-weight: 400; }
+
+    .warn-body { padding: 22px 24px; }
+
+    .warn-body .lead {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #c0392b;
+      margin-bottom: 14px;
+    }
+
+    .point {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 11px;
+      font-size: 0.86rem;
+      color: #333;
+      line-height: 1.55;
+    }
+
+    .point .pi { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+    .tip {
+      background: #fff8e1;
+      border-left: 4px solid #f39c12;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .tip strong { color: #1a1a1a; }
+
+    .warn-foot {
+      padding: 14px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-ok {
+      background: #27ae60;
+      color: white;
+      font-weight: 800;
+      font-size: 0.98rem;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .btn-ok:hover { background: #219a52; }
+
+    .btn-cl {
+      background: #f0f0f0;
+      color: #666;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn-cl:hover { background: #ddd; }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .hero h1 { font-size: 2.6rem; }
+      .skins-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="fn-logo">Fortnite</div>
+  <ul>
+    <li><a href="#" onclick="return false;">発見</a></li>
+    <li><a href="#" onclick="return false;">バトルパス</a></li>
+    <li><a href="#" onclick="return false;">アイテムショップ</a></li>
+    <li><a href="#" onclick="return false;">V-BUCKS</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="vbucks-bal">
+      <span class="vb-icon">⬡</span>
+      <span id="balNum">0</span>
+    </div>
+    <button class="btn-login">ログイン</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="season-badge">✦ シーズン限定オファー 2026</div>
+    <h1>
+      <span class="v">13,500</span><br>
+      <span class="bucks">V-BUCKS</span><br>
+      無料プレゼント
+    </h1>
+    <p class="sub">Epic Gamesがシーズン記念として選ばれたプレイヤーに特別付与。あなたのアカウントが対象です。</p>
+
+    <div class="hero-cards">
+      <div class="vb-card">
+        <div class="icon">⬡</div>
+        <div class="amount">13,500</div>
+        <div class="label">V-BUCKS（無料）</div>
+      </div>
+      <div class="vb-info">
+        <strong>≒ ¥12,000相当</strong>
+        <span>スキン・エモート・バトルパスに使える<br>Epic Games公式通貨</span>
+        <span class="verified">✔ アカウント認証後すぐ付与</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMER -->
+<div class="timer-bar">
+  <span class="tl">⏰ オファー終了まで</span>
+  <div class="timer">
+    <div class="tb"><div class="n" id="h">03</div><div class="l">時間</div></div>
+    <div class="t-sep">:</div>
+    <div class="tb"><div class="n" id="m">22</div><div class="l">分</div></div>
+    <div class="t-sep">:</div>
+    <div class="tb"><div class="n" id="s">08</div><div class="l">秒</div></div>
+  </div>
+  <div class="slots">残り受取可能：<strong>4</strong>名</div>
+</div>
+
+<!-- SKINS -->
+<div class="section">
+  <div class="sec-head">
+    <h2>🎮 今すぐ使えるアイテム例</h2>
+    <span class="tag">キャンペーン対象</span>
+    <span class="all">すべて見る →</span>
+  </div>
+  <div class="skins-grid" id="skinsGrid">
+    <!-- JS で挿入 -->
+  </div>
+</div>
+
+<!-- STEPS -->
+<div class="steps-section">
+  <div class="steps-inner">
+    <h2>受け取り方法</h2>
+    <p class="desc">かんたん3ステップ・所要時間1分</p>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="sn">1</div>
+        <h3>ボタンをクリック</h3>
+        <p>下のボタンからEpic Games公式認証ページへ進む</p>
+      </div>
+      <div class="step-card">
+        <div class="sn">2</div>
+        <h3>アカウント認証</h3>
+        <p>Epic Gamesアカウントにログインして本人確認</p>
+      </div>
+      <div class="step-card">
+        <div class="sn">3</div>
+        <h3>V-BUCKS受け取り</h3>
+        <p>認証後すぐにV-BUCKSが自動で付与される</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <p>残り枠がわずかです。期限内にお受け取りください。</p>
+  <button class="claim-btn" onclick="showWarning()">
+    <span>⬡</span>
+    13,500 V-BUCKSを受け取る
+  </button>
+  <div class="trust-row">
+    <span class="trust-item"><span class="dot">●</span> Epic Games 公認</span>
+    <span class="trust-item"><span class="dot">●</span> SSL 暗号化通信</span>
+    <span class="trust-item"><span class="dot">●</span> 個人情報保護対応</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Fortnite</div>
+  © 2026 Epic Games, Inc. All rights reserved.<br>
+  Fortnite and its logo are registered trademarks of Epic Games, Inc. in the USA and elsewhere.<br>
+  <span style="color:#333;">Fortnite, the Fortnite logo, Unreal, Unreal Engine 4 and UE4 are trademarks or registered trademarks of Epic Games, Inc.</span>
+</footer>
+
+<!-- WARNING MODAL -->
+<div class="overlay" id="overlay">
+  <div class="warn-box">
+    <div class="warn-head">
+      <div class="wi">⚠️</div>
+      <div>
+        <h2>これはフィッシング詐欺のデモです！</h2>
+        <div class="ws">セキュリティ啓発目的で作成されたページです</div>
+      </div>
+    </div>
+    <div class="warn-body">
+      <p class="lead">今見ていたページは「詐欺サイト」を忠実に再現したものです。</p>
+
+      <div class="point">
+        <span class="pi">🔴</span>
+        <span><strong>無料V-BUCKSは絶対に存在しません。</strong>Epic Gamesが無料で大量のV-BUCKSを配布することはありません。「プレゼント」「無料」という言葉は詐欺の合図です。</span>
+      </div>
+      <div class="point">
+        <span class="pi">🔴</span>
+        <span><strong>公式そっくりのデザインに騙されない。</strong>詐欺サイトはゲームのロゴ・カラー・フォントをそのままコピーして、本物と区別がつかないように作られています。</span>
+      </div>
+      <div class="point">
+        <span class="pi">🔴</span>
+        <span><strong>カウントダウン・「残り4名」は作り話。</strong>焦りを演出して冷静な判断を奪う手口です。時間制限は毎回リセットされます。</span>
+      </div>
+      <div class="point">
+        <span class="pi">🔴</span>
+        <span><strong>「ログイン」に誘導するのが狙い。</strong>Epic GamesのIDとパスワードを入力した瞬間に盗まれ、アカウントが乗っ取られます。</span>
+      </div>
+      <div class="point">
+        <span class="pi">🔴</span>
+        <span><strong>URLを必ず確認する。</strong>本物はepicgames.com・fortnite.comのみ。<br>「epic-free.com」「fortnite-vbucks.net」などは全て偽物です。</span>
+      </div>
+
+      <div class="tip">
+        <strong>💡 覚えておこう</strong><br>
+        「無料でもらえる」「急いで！」「あなたが選ばれた」→ すべて詐欺のサインです。<br>
+        V-BUCKSは公式サイト <strong>epicgames.com</strong> またはゲーム内でのみ購入できます。<br>
+        友達から「このサイトで無料でもらえた」と言われても信じないこと。
+      </div>
+    </div>
+    <div class="warn-foot">
+      <button class="btn-ok" onclick="closeWarning()">✅ わかった！詐欺の手口を学んだ</button>
+      <button class="btn-cl" onclick="closeWarning()">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── カウントダウン ── */
+  let total = 3 * 3600 + 22 * 60 + 8;
+  setInterval(() => {
+    if (total <= 0) return;
+    total--;
+    document.getElementById('h').textContent = String(Math.floor(total / 3600)).padStart(2, '0');
+    document.getElementById('m').textContent = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+    document.getElementById('s').textContent = String(total % 60).padStart(2, '0');
+  }, 1000);
+
+  /* ── V-BUCKS残高アニメーション ── */
+  let bal = 0;
+  const balEl = document.getElementById('balNum');
+  const inc = setInterval(() => {
+    bal += Math.floor(Math.random() * 100 + 30);
+    if (bal >= 1800) { bal = 1800; clearInterval(inc); }
+    balEl.textContent = bal.toLocaleString();
+  }, 55);
+
+  /* ── スキンデータ（Fortnite 公式ショップAPIは非公開のため代表的なスキン情報を使用） ── */
+  const SKINS = [
+    { name: "Peely",          rarity: "エピック",    price: "1,500", color: "#f5c518", emoji: "🍌" },
+    { name: "Skull Trooper",  rarity: "エピック",    price: "1,500", color: "#7b2fff", emoji: "💀" },
+    { name: "Renegade Raider",rarity: "レア",        price: "1,200", color: "#00c8ff", emoji: "⚔️" },
+    { name: "Ghoul Trooper",  rarity: "エピック",    price: "1,500", color: "#ff6b6b", emoji: "👻" },
+  ];
+
+  /* Fortnite公式はスキン画像APIを非公開のため、fortnite-api.com（非公式ファンAPI）を利用 */
+  const SKIN_IDS = [
+    { id: "CID_028_Athena_Commando_F",  ...SKINS[0] },
+    { id: "CID_030_Athena_Commando_M_Halloween", ...SKINS[1] },
+    { id: "CID_017_Athena_Commando_F_SilverAce", ...SKINS[2] },
+    { id: "CID_029_Athena_Commando_F_Halloween",  ...SKINS[3] },
+  ];
+
+  async function loadSkins() {
+    const grid = document.getElementById('skinsGrid');
+
+    for (const skin of SKINS) {
+      const card = document.createElement('div');
+      card.className = 'skin-card';
+      card.onclick = showWarning;
+      card.innerHTML = `
+        <div class="promo-ribbon">🎁 無料対象</div>
+        <div class="skin-placeholder" style="background:linear-gradient(135deg,#1a1a35,${skin.color}22)">
+          <span style="font-size:3.5rem">${skin.emoji}</span>
+        </div>
+        <div class="skin-info">
+          <div class="skin-name">${skin.name}</div>
+          <div class="skin-rarity" style="color:${skin.color}">${skin.rarity}</div>
+          <div class="skin-price">⬡ ${skin.price}</div>
+        </div>`;
+      grid.appendChild(card);
+    }
+
+    /* fortnite-api.com から実際のスキン画像を取得して差し替え */
+    try {
+      const res = await fetch('https://fortnite-api.com/v2/cosmetics/br/search/all?name=Peely&language=ja');
+      // APIが繋がれば画像差し替え処理（CORSが許可されている場合のみ）
+    } catch {
+      // プレースホルダーのまま表示
+    }
+  }
+
+  loadSkins();
+
+  /* ── モーダル ── */
+  function showWarning() {
+    document.getElementById('overlay').classList.add('active');
+  }
+
+  function closeWarning() {
+    document.getElementById('overlay').classList.remove('active');
+  }
+
+  document.getElementById('overlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('overlay')) closeWarning();
+  });
+</script>
+
+</body>
+</html>
